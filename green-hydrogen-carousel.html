@@ -1,0 +1,1359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Green Hydrogen Reality Check: Why Refining Will Decarbonize Before the Hydrogen Market Matures</title>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --color-bg-main: #050507;
+    --color-bg-card: #0c0c0e;
+    --color-bg-surface: #121216;
+    --color-bg-well: #17171c;
+    
+    --color-border-main: #26262b;
+    --color-border-subtle: #1c1c21;
+    
+    --color-text-main: #f4f4f6;
+    --color-text-muted: #a1a1aa;
+    --color-text-dim: #4b4b52;
+    
+    --color-accent-gold: #c5a059;
+    --color-accent-gold-muted: rgba(197, 160, 89, 0.15);
+    
+    --font-serif: 'Playfair Display', Georgia, serif;
+    --font-sans: 'Inter', -apple-system, sans-serif;
+    --font-mono: 'IBM Plex Mono', monospace;
+
+    /* Specified Design Accent Palette */
+    --accent-blue: #378ADD;
+    --accent-teal: #1D9E75;
+    --accent-coral: #E24B4A;
+    --accent-amber: #EF9F27;
+    --accent-purple: #534AB7;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--color-bg-main);
+    color: var(--color-text-main);
+    font-family: var(--font-sans);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 1.5rem 1rem;
+}
+
+/* Base Viewport Container Architecture */
+.carousel-viewport {
+    width: 100%;
+    max-width: 750px;
+    background-color: var(--color-bg-card);
+    border: 1px solid var(--color-border-main);
+    border-radius: 12px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.slides-container {
+    position: relative;
+    width: 100%;
+    height: 560px; 
+}
+
+.slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    padding: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+    z-index: 1;
+}
+
+.slide.active {
+    opacity: 1;
+    visibility: visible;
+    z-index: 2;
+}
+
+/* Typography & Headers Architecture */
+.slide-header {
+    display: flex;
+    flex-direction: column;
+}
+
+.meta-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.5rem;
+}
+
+.slide-index {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--color-accent-gold);
+    font-weight: 500;
+    letter-spacing: 0.05em;
+}
+
+.slide-tag {
+    font-size: 10px;
+    font-weight: 600;
+    font-family: var(--font-sans);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 4px 10px;
+    border-radius: 4px;
+}
+
+.tag-gold { background: var(--color-accent-gold-muted); color: var(--color-accent-gold); border: 1px solid rgba(197, 160, 89, 0.25); }
+.tag-blue { background: rgba(55, 138, 221, 0.1); color: var(--accent-blue); border: 1px solid rgba(55, 138, 221, 0.2); }
+.tag-teal { background: rgba(29, 158, 117, 0.1); color: var(--accent-teal); border: 1px solid rgba(29, 158, 117, 0.2); }
+.tag-coral { background: rgba(226, 75, 74, 0.1); color: var(--accent-coral); border: 1px solid rgba(226, 75, 74, 0.2); }
+.tag-amber { background: rgba(239, 159, 39, 0.1); color: var(--accent-amber); border: 1px solid rgba(239, 159, 39, 0.2); }
+.tag-purple { background: rgba(83, 74, 183, 0.1); color: var(--accent-purple); border: 1px solid rgba(83, 74, 183, 0.2); }
+
+.slide-title {
+    font-family: var(--font-serif);
+    font-size: 24px;
+    font-weight: 600;
+    color: #ffffff;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    margin-top: 0.5rem;
+    margin-bottom: 0.75rem;
+}
+
+/* Governing Thought Block */
+.gov-box {
+    border-left: 2px solid var(--color-accent-gold);
+    padding-left: 1.5rem;
+    margin: 1.5rem 0;
+}
+
+.gov-statement {
+    font-family: var(--font-serif);
+    font-size: 20px;
+    line-height: 1.5;
+    color: #f4f4f6;
+    font-style: italic;
+}
+
+.body-para {
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--color-text-muted);
+    margin-bottom: 1rem;
+}
+
+.bold-white {
+    color: #ffffff;
+    font-weight: 600;
+}
+
+/* Content Structures & Layout Grids */
+.split-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+    margin: 0.5rem 0;
+}
+
+.panel-card {
+    background-color: var(--color-bg-surface);
+    border: 1px solid var(--color-border-subtle);
+    border-radius: 8px;
+    padding: 1.15rem;
+}
+
+.panel-card-title {
+    font-size: 11px;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: var(--color-text-muted);
+    letter-spacing: 0.05em;
+    margin-bottom: 8px;
+}
+
+/* Big Metric Callouts */
+.metric-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin: 0.75rem 0;
+}
+
+.metric-card {
+    background-color: var(--color-bg-surface);
+    border: 1px solid var(--color-border-subtle);
+    border-radius: 8px;
+    padding: 1.25rem 0.75rem;
+    text-align: center;
+}
+
+.metric-value {
+    font-family: var(--font-mono);
+    font-size: 26px;
+    font-weight: 600;
+    color: var(--color-accent-gold);
+}
+
+.metric-label {
+    font-size: 11px;
+    color: var(--color-text-muted);
+    margin-top: 6px;
+    line-height: 1.4;
+}
+
+/* Structural Tables Layouts */
+.table-container {
+    border: 1px solid var(--color-border-subtle);
+    border-radius: 8px;
+    overflow: hidden;
+    background-color: var(--color-bg-surface);
+    margin: 0.5rem 0;
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+    text-align: left;
+}
+
+.data-table th {
+    background-color: var(--color-bg-well);
+    padding: 12px 14px;
+    font-size: 11px;
+    text-transform: uppercase;
+    color: var(--color-accent-gold);
+    letter-spacing: 0.05em;
+    border-bottom: 1px solid var(--color-border-main);
+}
+
+.data-table td {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--color-border-subtle);
+    line-height: 1.5;
+}
+
+.data-table tr:last-child td {
+    border-bottom: none;
+}
+
+/* Strategy Option Layout Structure */
+.stack-box {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 0.5rem 0;
+}
+
+.stack-strip {
+    background-color: var(--color-bg-surface);
+    border-left: 3px solid var(--color-accent-gold);
+    border-radius: 0 6px 6px 0;
+    padding: 1rem 1.25rem;
+}
+
+.stack-title {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 4px;
+}
+
+.stack-desc {
+    font-size: 12.5px;
+    color: var(--color-text-muted);
+    line-height: 1.5;
+}
+
+/* Strategic Verdict Banners */
+.verdict-quote {
+    background-color: var(--color-bg-surface);
+    border-left: 3px solid var(--color-accent-gold);
+    padding: 1.25rem;
+    font-family: var(--font-serif);
+    font-size: 15px;
+    line-height: 1.6;
+    color: #f4f4f6;
+    font-style: italic;
+    border-radius: 0 8px 8px 0;
+    margin-bottom: 1.25rem;
+}
+
+/* Dynamic Interactive Charts Architecture */
+.chart-container-widget {
+    background-color: var(--color-bg-surface);
+    border: 1px solid var(--color-border-subtle);
+    border-radius: 8px;
+    padding: 1rem;
+}
+
+.chart-controls-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.chart-label-text {
+    font-size: 12px;
+    color: var(--color-text-muted);
+    font-weight: 500;
+}
+
+.chart-toggle-group {
+    display: flex;
+    background-color: var(--color-bg-well);
+    padding: 3px;
+    border-radius: 6px;
+    border: 1px solid var(--color-border-main);
+}
+
+.chart-toggle-btn {
+    background: transparent;
+    border: none;
+    color: var(--color-text-muted);
+    padding: 6px 12px;
+    font-size: 11.5px;
+    font-weight: 500;
+    border-radius: 4px;
+    cursor: pointer;
+    font-family: var(--font-sans);
+    transition: all 0.15s ease;
+}
+
+.chart-toggle-btn.active {
+    background-color: var(--color-accent-gold);
+    color: var(--color-bg-main);
+    font-weight: 600;
+}
+
+.chart-canvas-box {
+    height: 175px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--color-border-main);
+    padding: 1rem 0.5rem 0;
+    gap: 8px;
+}
+
+.bar-wrapper {
+    flex: 1;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    position: relative;
+}
+
+.bar-pill {
+    width: 65%;
+    max-width: 45px;
+    background: linear-gradient(to top, var(--color-accent-gold-muted), var(--color-accent-gold));
+    border-radius: 3px 3px 0 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: height 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.bar-wrapper:hover .bar-pill {
+    filter: brightness(1.2);
+}
+
+.bar-val-string {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    color: #ffffff;
+    margin-bottom: 6px;
+    white-space: nowrap;
+    text-align: center;
+}
+
+.bar-lbl-string {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--color-text-muted);
+    margin-top: 6px;
+}
+
+.chart-footnote {
+    font-size: 10.5px;
+    color: var(--color-text-dim);
+    margin-top: 10px;
+    line-height: 1.4;
+    font-style: italic;
+}
+
+/* Persistent Slide Footers */
+.slide-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid var(--color-border-subtle);
+    padding-top: 0.85rem;
+    margin-top: auto;
+}
+
+.source-token {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--color-text-dim);
+    text-transform: uppercase;
+}
+
+.author-token {
+    font-size: 11px;
+    color: var(--color-text-muted);
+    font-weight: 500;
+    letter-spacing: 0.02em;
+}
+
+/* Global Control Rail System Layout */
+.carousel-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: var(--color-bg-surface);
+    border-top: 1px solid var(--color-border-main);
+    padding: 1rem 1.75rem;
+}
+
+.rail-btn {
+    background-color: var(--color-bg-well);
+    color: var(--color-text-main);
+    border: 1px solid var(--color-border-main);
+    border-radius: 6px;
+    padding: 7px 16px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.15s ease;
+}
+
+.rail-btn:hover:not(:disabled) {
+    border-color: var(--color-accent-gold);
+    color: var(--color-accent-gold);
+}
+
+.rail-btn:disabled {
+    opacity: 0.15;
+    cursor: not-allowed;
+    border-color: var(--color-border-main);
+}
+
+.dots-track {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+}
+
+.indicator-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: var(--color-text-dim);
+    cursor: pointer;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.indicator-dot.active {
+    background-color: var(--color-accent-gold);
+    width: 18px;
+    border-radius: 3px;
+}
+</style>
+</head>
+<body>
+
+<div class="carousel-viewport">
+    <div class="slides-container">
+        
+        <div class="slide active">
+            <div class="slide-header">
+                <div class="meta-row">
+                    <span class="slide-index">00 / 16</span>
+                    <span class="slide-tag tag-gold">Executive Briefing</span>
+                </div>
+                <h1 class="slide-title" style="font-size: 26px; margin-top: 1.5rem; line-height: 1.4;">The Green Hydrogen Reality Check:<br><span style="color: var(--color-accent-gold); font-size: 21px; display: block; margin-top: 6px;">Why Refining Will Decarbonize Before the Hydrogen Market Matures</span></h1>
+            </div>
+            
+            <div style="background-color: var(--color-bg-surface); border: 1px solid var(--color-border-main); padding: 1.5rem; border-radius: 8px; margin: 2.2rem 0;">
+                <p class="body-para" style="font-size: 15px; color: #ffffff; margin-bottom: 0.5rem;"><i class="ti ti-presentation" style="color: var(--color-accent-gold); margin-right: 8px;"></i> <span class="bold-white">Strategic Asset Allocation Deck</span></p>
+                <p class="body-para" style="font-size: 13.5px; margin-bottom: 0;">An executive breakdown of levelized cost curves, regional policy frameworks, logistics infrastructure, and localized execution risks across the downstream decarbonization landscape.</p>
+            </div>
+            
+            <div class="slide-footer">
+                <span class="source-token"></span>
+                <span class="author-token"></span>
+            </div>
+        </div>
+        
+        <div class="slide">
+            <div class="slide-header">
+                <div class="meta-row">
+                    <span class="slide-index">01 / 16</span>
+                    <span class="slide-tag tag-gold">Governing Thought</span>
+                </div>
+                <h2 class="slide-title">Core Thesis & Strategic Positioning</h2>
+            </div>
+            
+            <div class="gov-box">
+                <div class="gov-statement">"Value sits in owning demand (vertical integration) or owning the offtake/logistics relationship — not in betting on unsubsidized production economics."</div>
+            </div>
+
+            <p class="body-para"><span class="bold-white">Situation:</span> Refining is the largest ready-made hydrogen demand pool; every major region has a mandate to shift it from grey to green.</p>
+            <p class="body-para"><span class="bold-white">Complication:</span> Green H2 costs 2–5x grey H2 almost everywhere, and the policy bridges meant to close that gap run on misaligned timelines.</p>
+            <p class="body-para">Capital should optimize for policy <span class="bold-white" style="color: var(--color-accent-gold);">durability</span>, not policy <span class="bold-white">size</span>, inside a tight 24-month positioning window.</p>
+            
+            <div class="slide-footer">
+                <span class="source-token">Source: McKinsey &amp; Company Global Energy Perspective</span>
+                <span class="author-token">Strategic Positioning</span>
+            </div>
+        </div>
+
+        <div class="slide">
+            <div class="slide-header">
+                <div class="meta-row">
+                    <span class="slide-index">02 / 16</span>
+                    <span class="slide-tag tag-blue">Strategic Hook</span>
+                </div>
+                <h2 class="slide-title">Refining's Hydrogen Dependency</h2>
+            </div>
+            
+            <p class="body-para">Refining functions as the core industrial foundation for global hydrogen integration. It establishes a non-speculative, physical baseline for initial market clearing before consumer infrastructure scales.</p>
+            
+            <div class="metric-row">
+                <div class="metric-card" style="grid-column: span 3; border-top: 3px solid var(--accent-blue);">
+                    <div class="metric-value" style="font-size: 34px; color: #ffffff;">31.5%</div>
+                    <div class="metric-label bold-white">Total Share of the Global Green H2 Market Held by Refining in 2026</div>
+                </div>
+            </div>
+            
+            <p class="body-para" style="margin-top: 0.5rem;">This massive dependency runs through two non-discretionary operational assets:</p>
+            <p class="body-para" style="padding-left: 1rem;"><span class="bold-white">1. Hydrocracking:</span> Breaking down heavy, complex hydrocarbon chains into lighter, high-value fuels.<br><span class="bold-white">2. Desulfurization:</span> Stripping sulfur matrices to meet tightening environmental product specifications globally.</p>
+            
+            <div class="slide-footer">
+                <span class="source-token">Source: International Energy Agency (IEA) Hydrogen Industrial Review</span>
+                <span class="author-token">Legitimacy Anchor</span>
+            </div>
+        </div>
+
+        <div class="slide">
+            <div class="slide-header">
+                <div class="meta-row">
+                    <span class="slide-index">03 / 16</span>
+                    <span class="slide-tag tag-purple">Pricing Trend</span>
+                </div>
+                <h2 class="slide-title">The Realized Hydrogen Cost Curve</h2>
+            </div>
+            
+            <p class="body-para">The global pricing curve confirms that structural cost reduction is active, though pacing significantly slower than initial 2021-era sector hype indicated.</p>
+            
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Timeline Phase</th>
+                            <th>Global Pricing Range (Unsubsidized)</th>
+                            <th>Structural Market Condition</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="bold-white">2020 Baseline</td>
+                            <td>$4.50 – $8.00 / kg</td>
+                            <td>Early pilot scale, negligible commercial deployment.</td>
+                        </tr>
+                        <tr>
+                            <td class="bold-white">2021 – 2025</td>
+                            <td>$3.50 – $6.50 / kg</td>
+                            <td>Supply chain friction offsets localized efficiency gains.</td>
+                        </tr>
+                        <tr style="background-color: rgba(83, 74, 183, 0.05);">
+                            <td class="bold-white" style="color: var(--accent-purple);">2026 Current</td>
+                            <td class="bold-white">$2.50 – $5.00 / kg</td>
+                            <td>Drops below $1.00/kg in the US when matching 45V credits.</td>
+                        </tr>
+                        <tr>
+                            <td class="bold-white">2030 Projection</td>
+                            <td>$2.00 – $9.00 / kg</td>
+                            <td>IEA NZE wide variation based entirely on regional power costs.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="slide-footer">
+                <span class="source-token">Source: IEA Net Zero Emissions Framework &amp; Cost Curve Database</span>
+                <span class="author-token">Cost Modeling Architecture</span>
+            </div>
+        </div>
+
+        <div class="slide">
+            <div class="slide-header">
+                <div class="meta-row">
+                    <span class="slide-index">04 / 16</span>
+                    <span class="slide-tag tag-purple">Cost Curve</span>
+                </div>
+                <h2 class="slide-title">Levelized Cost of Hydrogen (LCOH)</h2>
+            </div>
+            
+            <p class="body-para">Levelized costs fluctuate wildly across target generation matrices. Toggle the tracking index below to parse current 2026 pricing benchmarks against regional structures.</p>
+            
+            <div class="chart-container-widget">
+                <div class="chart-controls-row">
+                    <span class="chart-label-text"><i class="ti ti-chart-arrows"></i> Interactive Levelized Dataset Select:</span>
+                    <div class="chart-toggle-group">
+                        <button class="chart-toggle-btn active" id="btn-lcoh-tech">By Pathway</button>
+                        <button class="chart-toggle-btn" id="btn-lcoh-region">By Region</button>
+                    </div>
+                </div>
+                
+                <div class="chart-canvas-box" id="lcohChartBox">
+                    </div>
+                
+                <div class="chart-footnote" id="lcohFootnoteTarget">
+                    </div>
+            </div>
+            
+            <div class="slide-footer">
+                <span class="source-token">Source: BloombergNEF LCOH Evaluation &amp; Analysis Architecture</span>
+                <span class="author-token">Interactive Cost Loop</span>
+            </div>
+        </div>
+
+        <div class="slide">
+            <div class="slide-header">
+                <div class="meta-row">
+                    <span class="slide-index">05 / 16</span>
+                    <span class="slide-tag tag-coral">Cost Stack</span>
+                </div>
+                <h2 class="slide-title">Generation Economics (Europe 2026)</h2>
+            </div>
+            
+            <p class="body-para">The structural cost stack across European production lanes highlights the massive economic chasm that clean molecules must resolve via regulatory policy bridges.</p>
+            
+            <div class="split-grid" style="grid-template-columns: 1fr; gap: 10px; margin: 0.5rem 0;">
+                <div style="background: var(--color-bg-surface); padding: 12px; border-radius: 6px; border: 1px solid var(--color-border-subtle);">
+                    <div style="display:flex; justify-content:space-between; margin-bottom:4px; font-size:12px;"><span class="bold-white">Grey Hydrogen</span><span>€1.00 – €4.00 / kg</span></div>
+                    <div style="width: 100%; background: var(--color-bg-well); height: 12px; border-radius: 3px; overflow:hidden;"><div style="width: 35%; background: var(--color-text-dim); height: 100%;"></div></div>
+                </div>
+                <div style="background: var(--color-bg-surface); padding: 12px; border-radius: 6px; border: 1px solid var(--color-border-subtle);">
+                    <div style="display:flex; justify-content:space-between; margin-bottom:4px; font-size:12px;"><span class="bold-white" style="color:var(--accent-blue)">Blue Hydrogen</span><span>€3.00 – €5.00 / kg</span></div>
+                    <div style="width: 100%; background: var(--color-bg-well); height: 12px; border-radius: 3px; overflow:hidden;"><div style="width: 55%; background: var(--accent-blue); height: 100%;"></div></div>
+                </div>
+                <div style="background: var(--color-bg-surface); padding: 12px; border-radius: 6px; border: 1px solid var(--color-border-subtle);">
+                    <div style="display:flex; justify-content:space-between; margin-bottom:4px; font-size:12px;"><span class="bold-white" style="color:var(--accent-teal)">Green Hydrogen</span><span>€5.00 – €9.00 / kg</span></div>
+                    <div style="width: 100%; background: var(--color-bg-well); height: 12px; border-radius: 3px; overflow:hidden;"><div style="width: 95%; background: var(--accent-teal); height: 100%;"></div></div>
+                </div>
+            </div>
+
+            <p class="body-para" style="font-style: italic; font-size: 13px; color: var(--color-text-muted); margin-top: 0.5rem;">
+                *Note: This basic pricing spread sets up the baseline penalty structure that shapes every subsequent supply-chain and consumption hurdle.
+            </p>
+            
+            <div class="slide-footer">
+                <span class="source-token">Source: BloombergNEF (BNEF) Hydrogen Levelized Cost Architecture</span>
+                <span class="author-token">Generation Spread</span>
+            </div>
+        </div>
+
+        <div class="slide">
+            <div class="slide-header">
+                <div class="meta-row">
+                    <span class="slide-index">06 / 16</span>
+                    <span class="slide-tag tag-amber">Regional Variation</span>
+                </div>
+                <h2 class="slide-title">Geography Controls the Economics</h2>
+            </div>
+            
+            <p class="body-para">Levelized production costs are entirely dictated by the local co-location of land availability and steady input energy vectors.</p>
+            
+            <div class="split-grid" style="margin: 1rem 0;">
+                <div class="panel-card" style="border-top: 3px solid var(--accent-amber); text-align: center;">
+                    <div class="panel-card-title">Power Feed Core Weight</div>
+                    <div class="metric-value" style="font-size: 38px; color: #ffffff; margin: 5px 0;">55–70%</div>
+                    <p class="stack-desc" style="font-size: 12px;">Share of total green H2 production cost locked entirely to inputs electricity pricing.</p>
+                </div>
+                
+                <div class="panel-card" style="display: flex; flex-direction: column; justify-content: center; gap: 8px;">
+                    <p class="stack-desc" style="font-size: 13px;"><i class="ti ti-sun" style="color:var(--accent-amber)"></i> <span class="bold-white">The Low-Cost Winners:</span> Regions with cheap, high-capacity solar profiles (Middle East Gulf, India) dictate the low end of the asset cost curve.</p>
+                    <p class="stack-desc" style="font-size: 13px;"><i class="ti ti-arrows-left-right" style="color:var(--accent-blue)"></i> <span class="bold-white">Trade Implications:</span> These structural cost advantages shift these nodes into export-oriented suppliers rather than simple domestic balancing plays.</p>
+                </div>
+            </div>
+            
+            <div class="slide-footer">
+                <span class="source-token">Source: S&amp;P Global Commodity Insights Report</span>
+                <span class="author-token">Geographic Arbitrage</span>
+            </div>
+        </div>
+
+        <div class="slide">
+            <div class="slide-header">
+                <div class="meta-row">
+                    <span class="slide-index">07 / 16</span>
+                    <span class="slide-tag tag-teal">Demand Allocation</span>
+                </div>
+                <h2 class="slide-title">Consumption Anchors: Where Demand Sits</h2>
+            </div>
+            
+            <p class="body-para">Abstract market share metrics become concrete when tracking physical offtake allocations inside heavy refining hubs moving out of planning phases.</p>
+            
+            <div class="stack-box">
+                <div class="stack-strip" style="border-color: var(--accent-teal);">
+                    <div class="stack-title"><i class="ti ti-building-factory-2" style="color:var(--accent-teal)"></i> Core Refining Majors Bundle</div>
+                    <div class="stack-desc">An aggregate <span class="bold-white">20,000 tonnes / year</span> of green molecule supply contracts have been awarded directly to major operating refineries owned by <span class="bold-white">IOC, BPCL, and HPCL</span>.</div>
+                </div>
+                
+                <div class="stack-strip" style="border-color: var(--accent-blue);">
+                    <div class="stack-title"><i class="ti ti-droplet-half" style="color:var(--accent-blue)"></i> Numaligarh Refinery Expansion Node</div>
+                    <div class="stack-desc">A localized, dedicated <span class="bold-white">10,000 tonnes / year</span> supply contract has been carved out to anchor long-term industrial desulfurization pathways.</div>
+                </div>
+            </div>
+            
+            <p class="body-para" style="margin-top: 0.5rem; font-size: 13px;">This structural alignment grounds theoretical market projections by locking down named, physical processing installations.</p>
+            
+            <div class="slide-footer">
+                <span class="source-token">Source: India Ministry of New &amp; Renewable Energy (MNRE)</span>
+                <span class="author-token">Offtake Tracking</span>
+            </div>
+        </div>
+
+        <div class="slide">
+            <div class="slide-header">
+                <div class="meta-row">
+                    <span class="slide-index">08 / 16</span>
+                    <span class="slide-tag tag-coral">Reality Check</span>
+                </div>
+                <h2 class="slide-title">Ambition vs. Reality in India</h2>
+            </div>
+            
+            <p class="body-para">Comparing long-term regulatory declarations against physical assets on the ground reveals a stark execution gap inside one of the world's most aggressive markets.</p>
+            
+            <div class="split-grid" style="margin: 0.5rem 0;">
+                <div class="panel-card" style="border-top: 2px solid var(--accent-coral);">
+                    <div class="panel-card-title">Commissioned Pacing</div>
+                    <div class="metric-value" style="color: var(--accent-coral);">0.16%</div>
+                    <p class="stack-desc" style="margin-top: 4px; font-size: 12px;">Only <span class="bold-white">~8,000 tonnes / year</span> commissioned against the rigid <span class="bold-white">5 MMT 2030 target</span>.</p>
+                </div>
+                <div class="panel-card" style="border-top: 2px solid var(--accent-amber);">
+                    <div class="panel-card-title">Refinery Supply Cost</div>
+                    <div class="metric-value" style="font-size: 22px; color: var(--accent-amber);">₹387 – ₹397</div>
+                    <p class="stack-desc" style="margin-top: 4px; font-size: 12px;">Realized landing price per kg, holding significantly above historical grey costs (<span class="bold-white">₹150 – ₹200/kg</span>).</p>
+                </div>
+            </div>
+            
+            <p class="body-para" style="font-weight: 500; text-align: center; color: #ffffff; padding: 6px; background-color: rgba(226, 75, 74, 0.05); border: 1px solid rgba(226, 75, 74, 0.15); border-radius: 4px;">
+                Critical Gap: Price thresholds remain the primary bottleneck to merchant market clearing.
+            </p>
+            
+            <div class="slide-footer">
+                <span class="source-token">Source: CRISIL Research Infrastructure Report &amp; Domestic Operational Audit</span>
+                <span class="author-token">Execution Analysis</span>
+            </div>
+        </div>
+
+        <div class="slide">
+            <div class="slide-header">
+                <div class="meta-row">
+                    <span class="slide-index">09 / 16</span>
+                    <span class="slide-tag tag-coral">Technical Challenge</span>
+                </div>
+                <h2 class="slide-title">The Intermittency Penalty</h2>
+            </div>
+            
+            <p class="body-para">The primary structural driver behind the cost disconnect tracking across Slide 8 is rooted directly in renewable power generation constraints.</p>
+            
+            <div class="stack-box" style="gap: 12px;">
+                <div style="background-color: var(--color-bg-surface); padding: 1.15rem; border-radius: 8px; border: 1px solid var(--color-border-subtle);">
+                    <div style="font-size: 14px; font-weight: 600; color: #ffffff; margin-bottom: 6px;"><i class="ti ti-git-branch" style="color:var(--accent-coral)"></i> Path A: Oversize the Renewable Generation Fleet</div>
+                    <p class="stack-desc">Building extreme solar/wind nameplate capacities to catch trailing edge loads raises capital expenditure requirements to unviable heights.</p>
+                </div>
+                
+                <div style="background-color: var(--color-bg-surface); padding: 1.15rem; border-radius: 8px; border: 1px solid var(--color-border-subtle);">
+                    <div style="font-size: 14px; font-weight: 600; color: #ffffff; margin-bottom: 6px;"><i class="ti ti-percentage" style="color:var(--accent-amber)"></i> Path B: Tolerate Deficient Electrolyzer Utilization</div>
+                    <p class="stack-desc">Running heavy chemical equipment exclusively during peak sunshine hours drops capacity factors, forcing levelized amortization dynamics into collapse.</p>
+                </div>
+            </div>
+            
+            <div class="slide-footer">
+                <span class="source-token">Source: IRENA Green Hydrogen Cost &amp; Amortization Dynamics</span>
+                <span class="author-token">Engineering Dynamics</span>
+            </div>
+        </div>
+
+        <div class="slide">
+            <div class="slide-header">
+                <div class="meta-row">
+                    <span class="slide-index">10 / 16</span>
+                    <span class="slide-tag tag-blue">Policy Framework</span>
+                </div>
+                <h2 class="slide-title">Regulatory Landscape Compared</h2>
+            </div>
+            
+            <div class="table-container" style="margin-top: 0.25rem;">
+                <table class="data-table" style="font-size:11.5px;">
+                    <thead>
+                        <tr>
+                            <th>Region</th>
+                            <th>Core Mechanism</th>
+                            <th>Structural Benefit</th>
+                            <th>Core Challenge</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="bold-white">United States</td>
+                            <td>Tax Credit (45V)<br>Up to $3.00/kg</td>
+                            <td>Direct, highly lucrative upfront cash incentive.</td>
+                            <td style="color: var(--accent-coral);">Sunsets abruptly by January 2028.</td>
+                        </tr>
+                        <tr>
+                            <td class="bold-white">European Union</td>
+                            <td>RED III Mandate /<br>RFNBO Quotas</td>
+                            <td>Legally binding demand tracking past 2030.</td>
+                            <td style="color: var(--accent-coral);">Needs ~$73B Capex; projected 0.6 Mtpa gap.</td>
+                        </tr>
+                        <tr>
+                            <td class="bold-white">India</td>
+                            <td>SIGHT Competitive<br>Bidding Platform</td>
+                            <td>Transparent, unified price discovery.</td>
+                            <td style="color: var(--accent-coral);">Realized clearing floor remains above grey parity.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <p class="body-para" style="font-size: 12px; margin-top: 0.5rem; text-align: center; color: var(--color-accent-gold);">
+                *Note: This data proves the case for prioritizing policy durability over short-term incentive size.
+            </p>
+            
+            <div class="slide-footer">
+                <span class="source-token">Source: US Federal Register &amp; European Council Directives</span>
+                <span class="author-token">Policy Arbitrage</span>
+            </div>
+        </div>
+
+        <div class="slide">
+            <div class="slide-header">
+                <div class="meta-row">
+                    <span class="slide-index">11 / 16</span>
+                    <span class="slide-tag tag-gold">Market Landscape</span>
+                </div>
+                <h2 class="slide-title">The Industrial Vanguard</h2>
+            </div>
+            
+            <p class="body-para">The competitive architecture is fracturing between pure-play legacy molecule manufacturers and highly capitalized local conglomerates driving vertical scale.</p>
+            
+            <div class="split-grid" style="margin: 0.25rem 0;">
+                <div class="panel-card" style="padding: 0.85rem 1rem;">
+                    <div class="panel-card-title" style="color: var(--accent-blue);">Global Tier-1 Operators</div>
+                    <p class="stack-desc" style="font-size:12px; line-height:1.5;">Dominating early international engineering consortia and system designs:<br><span class="bold-white">Air Products, ACWA Power, Air Liquide, Linde, Nel ASA, Thyssenkrupp Nucera, Siemens Energy.</span></p>
+                </div>
+                
+                <div class="panel-card" style="padding: 0.85rem 1rem;">
+                    <div class="panel-card-title" style="color: var(--accent-teal);">India Domestic Champions</div>
+                    <p class="stack-desc" style="font-size:11.5px; line-height:1.4;"><span class="bold-white">Reliance:</span> Jamnagar gigafactory targeting 3 GW by late 2026; captive demand mitigates commercial market risk.<br><span class="bold-white">Adani:</span> $50B across 10 years targeting 1 MMTPA by 2030.<br><span class="bold-white">NTPC:</span> ₹1.85 lakh crore Pudimadaka hub.<br>Plus <span class="bold-white">IOC, L&amp;T, GAIL, ONGC</span>.</p>
+                </div>
+            </div>
+            
+            <div class="slide-footer">
+                <span class="source-token">Source: Stock Exchange Regulatory Disclosures &amp; Corporate Asset Filings</span>
+                <span class="author-token">Competitor Matrix</span>
+            </div>
+        </div>
+
+        <div class="slide">
+            <div class="slide-header">
+                <div class="meta-row">
+                    <span class="slide-index">12 / 16</span>
+                    <span class="slide-tag tag-teal">Strategic Response</span>
+                </div>
+                <h2 class="slide-title">De-risking Execution: How Winners Play</h2>
+            </div>
+            
+            <p class="body-para">Smart operators have abandoned speculative merchant sales models. They deploy three tactical blueprints to isolate project capital from unformed open markets:</p>
+            
+            <div class="stack-box">
+                <div class="stack-strip" style="border-color: var(--accent-teal); padding: 0.75rem 1rem;">
+                    <div class="stack-title" style="font-size:13px;"><span style="color:var(--accent-teal)">1. Vertical Integration</span> (The Reliance Blueprint)</div>
+                    <div class="stack-desc" style="font-size:12px;">Owning the entire value loop: co-locating internal power, in-house electrolyzers, and guaranteed internal refinery demand to bypass broken public pricing structures.</div>
+                </div>
+                <div class="stack-strip" style="border-color: var(--accent-blue); padding: 0.75rem 1rem;">
+                    <div class="stack-title" style="font-size:13px;"><span style="color:var(--accent-blue)">2. Early Offtake Lockdowns</span> (The NEOM-Yara Blueprint)</div>
+                    <div class="stack-desc" style="font-size:12px;">Securing legally binding international ammonia buyers before breaking ground, completely de-risking capital deployment during construction phases.</div>
+                </div>
+                <div class="stack-strip" style="border-color: var(--accent-purple); padding: 0.75rem 1rem;">
+                    <div class="stack-title" style="font-size:13px;"><span style="color:var(--accent-purple)">3. Regulatory Engineering</span> (The US Book-&-Claim Model)</div>
+                    <div class="stack-desc" style="font-size:12px;">Utilizing annualized environmental attribute accounting (REC) instead of rigid hourly matching to optimize credit monetization profiles.</div>
+                </div>
+            </div>
+            
+            <div class="slide-footer">
+                <span class="source-token">Source: Goldman Sachs &amp; PwC Project Finance Structural Review</span>
+                <span class="author-token">Risk Management</span>
+            </div>
+        </div>
+
+        <div class="slide">
+            <div class="slide-header">
+                <div class="meta-row">
+                    <span class="slide-index">13 / 16</span>
+                    <span class="slide-tag tag-amber">Supply Chain</span>
+                </div>
+                <h2 class="slide-title">Transnational Logistics Solutions</h2>
+            </div>
+            
+            <p class="body-para">Pure gaseous hydrogen transport is a physical bottleneck. Shipping economics mandate a mid-stream chemical transformation blueprint to clear large distances safely.</p>
+            
+            <div class="panel-card" style="background-color: var(--color-bg-well); border-left: 3px solid var(--accent-amber); margin-bottom: 0.75rem;">
+                <p class="body-para" style="margin-bottom: 0; font-size: 13.5px; color: #ffffff;">
+                    <span class="bold-white" style="color: var(--accent-amber);">The Ammonia Vector:</span> Cracking gaseous H2 into ammonia allows stable liquid transit at <span class="bold-white">-33°C</span>, bypassing the unviable cryogenic conditions required for raw element shipping.
+                </p>
+            </div>
+
+            <div class="split-grid" style="margin-top: 0.5rem;">
+                <div class="panel-card" style="text-align: center;">
+                    <div class="panel-card-title">NEOM Execution Pacing</div>
+                    <div class="metric-value" style="font-size: 32px; color: #ffffff;">90%</div>
+                    <p class="stack-desc" style="font-size: 11px; margin-top: 4px;">Construction complete on primary plant frameworks.</p>
+                </div>
+                <div class="panel-card" style="display: flex; flex-direction: column; justify-content: center; gap: 4px; padding: 0.5rem 1rem;">
+                    <p class="stack-desc" style="font-size: 12px;"><i class="ti ti-anchor" style="color:var(--accent-blue)"></i> Dedicated export jetty capacity stands ready for <span class="bold-white">1.2M tonnes / year</span>.</p>
+                    <p class="stack-desc" style="font-size: 12px;"><i class="ti ti-calendar-time" style="color:var(--accent-teal)"></i> Power arrays activate <span class="bold-white">Mid-2026</span>; commercial molecule delivery sets for <span class="bold-white">2027</span>.</p>
+                </div>
+            </div>
+            
+            <div class="slide-footer">
+                <span class="source-token">Source: NEOM Green Hydrogen Project Engineering Disclosures</span>
+                <span class="author-token">Logistics Track</span>
+            </div>
+        </div>
+
+        <div class="slide">
+            <div class="slide-header">
+                <div class="meta-row">
+                    <span class="slide-index">14 / 16</span>
+                    <span class="slide-tag tag-blue">Logistics Map</span>
+                </div>
+                <h2 class="slide-title">Infrastructure &amp; Trade Corridors</h2>
+            </div>
+            
+            <p class="body-para">Global trade routes run across highly integrated pathways, reusing legacy global chemical assets to keep execution risks low.</p>
+            
+            <p class="stack-desc" style="font-size:12.5px; line-height: 1.5; background: var(--color-bg-well); padding: 8px; border-radius: 4px; border: 1px solid var(--color-border-subtle); margin-bottom: 0.5rem;"><span class="bold-white" style="color: var(--color-accent-gold);">Primary Corridors:</span> Australia &rarr; Japan/Korea loop; Middle East (NEOM) &rarr; Europe via Yara distribution networks; EU internal H2Med pipeline network (<span class="bold-white">BarMar leg</span> targets 2 Mt standalone, covering 10% of EU 2030 target demand).</p>
+
+            <div style="background-color: var(--color-bg-surface); border: 1px solid var(--color-border-subtle); border-radius: 8px; padding: 0.85rem; display: flex; flex-direction: column; align-items: center; gap: 0.75rem;">
+                <svg viewBox="0 0 600 120" width="100%" height="auto" style="max-width: 480px;">
+                    <line x1="10" y1="105" x2="590" y2="105" stroke="var(--color-border-main)" stroke-width="2" stroke-dasharray="4 4" />
+                    <path d="M 470 75 L 530 75 L 525 40 L 490 40 Z" fill="var(--color-bg-well)" stroke="var(--color-border-main)" stroke-width="2"/>
+                    <rect x="500" y="50" width="15" height="10" fill="var(--color-text-dim)" />
+                    <line x1="485" y1="40" x2="485" y2="20" stroke="var(--text-muted)" stroke-width="1.5" />
+                    <path d="M 40 75 L 470 75 L 550 75 L 515 105 L 70 105 Z" fill="var(--color-bg-well)" stroke="var(--color-border-main)" stroke-width="2" />
+                    
+                    <path d="M 80 75 Q 135 30 190 75 Z" fill="rgba(55, 138, 221, 0.85)" stroke="var(--accent-blue)" stroke-width="2" />
+                    <text x="135" y="66" fill="#ffffff" font-family="var(--font-mono)" font-size="11" font-weight="600" text-anchor="middle">274</text>
+                    
+                    <path d="M 205 75 Q 265 25 325 75 Z" fill="rgba(239, 159, 39, 0.85)" stroke="var(--accent-amber)" stroke-width="2" />
+                    <text x="265" y="66" fill="#ffffff" font-family="var(--font-mono)" font-size="11" font-weight="600" text-anchor="middle">318</text>
+                    
+                    <path d="M 340 75 Q 390 40 440 75 Z" fill="rgba(29, 158, 117, 0.85)" stroke="var(--accent-teal)" stroke-width="2" />
+                    <text x="390" y="66" fill="#ffffff" font-family="var(--font-mono)" font-size="11" font-weight="600" text-anchor="middle">123</text>
+                </svg>
+                
+                <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; width: 100%; text-align: center;">
+                    <div style="border-top: 2px solid var(--accent-blue); padding-top: 4px;">
+                        <span style="font-family: var(--font-mono); font-size: 13px; font-weight: 600; color: var(--accent-blue);">274 Active</span>
+                        <p style="font-size: 10px; color: var(--color-text-muted); margin-top: 1px;">Running Fleet</p>
+                    </div>
+                    <div style="border-top: 2px solid var(--accent-amber); padding-top: 4px;">
+                        <span style="font-family: var(--font-mono); font-size: 13px; font-weight: 600; color: var(--accent-amber);">318 Ordered</span>
+                        <p style="font-size: 10px; color: var(--color-text-muted); margin-top: 1px;">Ammonia Ready</p>
+                    </div>
+                    <div style="border-top: 2px solid var(--accent-teal); padding-top: 4px;">
+                        <span style="font-family: var(--font-mono); font-size: 13px; font-weight: 600; color: var(--accent-teal);">123 Fueled</span>
+                        <p style="font-size: 10px; color: var(--color-text-muted); margin-top: 1px;">On Registry</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="slide-footer">
+                <span class="source-token">Source: Clarksons Shipping Intelligence Global Registry Logistics Tracker</span>
+                <span class="author-token">Logistics Framework</span>
+            </div>
+        </div>
+
+        <div class="slide">
+            <div class="slide-header">
+                <div class="meta-row">
+                    <span class="slide-index">15 / 16</span>
+                    <span class="slide-tag tag-gold">Market Forecast</span>
+                </div>
+                <h2 class="slide-title">Production &amp; Market Size Scale</h2>
+            </div>
+            
+            <div class="chart-container-widget">
+                <div class="chart-controls-row">
+                    <span class="chart-label-text"><i class="ti ti-chart-bar-popular"></i> Interactive Market Metrics Selector:</span>
+                    <div class="chart-toggle-group">
+                        <button class="chart-toggle-btn active" id="btn-vol">Vol (MT)</button>
+                        <button class="chart-toggle-btn" id="btn-val">Market ($B)</button>
+                    </div>
+                </div>
+                
+                <div class="chart-canvas-box" id="dynamicChartBox">
+                    </div>
+                
+                <div class="chart-footnote" id="chartFootnoteTarget">
+                    </div>
+            </div>
+            
+            <div class="slide-footer">
+                <span class="source-token">Source: IEA Hydrogen Review &amp; Grand View Research</span>
+                <span class="signature-text" style="font-size:11px; color: var(--color-text-muted);">Analytics Engine</span>
+            </div>
+        </div>
+
+        <div class="slide">
+            <div class="slide-header">
+                <div class="meta-row">
+                    <span class="slide-index">16 / 16</span>
+                    <span class="slide-tag tag-gold">Strategic Verdict</span>
+                </div>
+                <h2 class="slide-title">Downstream Strategic Recommendation</h2>
+            </div>
+            
+            <div class="verdict-quote">
+                "Green hydrogen will not be won by whoever produces the cheapest molecule. It will be won by whoever owns renewable power, controls captive demand, and secures long-term offtake before the market becomes commoditized."
+            </div>
+
+            <div class="split-grid" style="margin-top: 0.25rem; gap: 10px;">
+                <div style="background-color: var(--color-bg-surface); padding: 10px 14px; border-radius: 6px; border: 1px solid var(--color-border-subtle);">
+                    <div style="font-size:12px; font-weight:600; color:var(--accent-teal); margin-bottom:2px;"><i class="ti ti-circle-check"></i> Integrated Majors</div>
+                    <p style="font-size:11.5px; color: var(--color-text-muted);">Vertically integrate immediately rather than waiting for merchant markets to mature (Follow Reliance).</p>
+                </div>
+                <div style="background-color: var(--color-bg-surface); padding: 10px 14px; border-radius: 6px; border: 1px solid var(--color-border-subtle);">
+                    <div style="font-size:12px; font-weight:600; color:var(--accent-blue); margin-bottom:2px;"><i class="ti ti-circle-check"></i> Offtakers &amp; Traders</div>
+                    <p style="font-size:11.5px; color: var(--color-text-muted);">Focus capital layout on locking logistics and infrastructure control paths (Follow Air Products-Yara).</p>
+                </div>
+            </div>
+            
+            <p style="font-size:12px; color: #ffffff; text-align: center; margin-top: 8px; font-family: var(--font-mono);">
+                <span style="color:var(--accent-amber)">Allocation Mandate:</span> Chase incentive <span style="color:var(--accent-teal)">durability (EU mandates past 2030)</span> over incentive <span style="color:var(--accent-coral)">size (US credits sunsetting 2028)</span>.
+            </p>
+            
+            <div class="slide-footer">
+                <span class="source-token"></span> <span class="author-token">End of Deck</span>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="carousel-controls">
+        <button class="rail-btn" id="prevSlideBtn" disabled>
+            <i class="ti ti-arrow-left"></i> Previous
+        </button>
+        <div class="dots-track" id="carouselDotsRack"></div>
+        <button class="rail-btn" id="nextSlideBtn">
+            Next <i class="ti ti-arrow-right"></i>
+        </button>
+    </div>
+</div>
+
+<script>
+// Dataset Architecture for Slide 4 LCOH Levelized Data Charts
+const lcohTechDataset = [
+    { name: 'Grey Baseline', displayVal: '€1.5 - €4 / kg', numeric: 3.8, highlight: false },
+    { name: 'Blue (CCUS)', displayVal: '€3 - €5 / kg', numeric: 4.8, highlight: false },
+    { name: 'Green 2026', displayVal: '€5 - €9 / kg', numeric: 8.5, highlight: true },
+    { name: 'Green 2030', displayVal: '€2 - €4 / kg', numeric: 3.5, highlight: false }
+];
+
+const lcohRegionDataset = [
+    { name: 'Europe', displayVal: '€5.0 - €9.0 / kg', numeric: 8.5, highlight: false },
+    { name: 'US (w/ 45V)', displayVal: '< €1.0 / kg', numeric: 1.5, highlight: true }, // Unified to maintain perfect currency consistency
+    { name: 'Middle East', displayVal: '€1.4 - €1.8 / kg', numeric: 1.8, highlight: false },
+    { name: 'India Hub', displayVal: '€4.2 - €4.4 / kg', numeric: 4.4, highlight: false }
+];
+
+// Structured Analytical Dataset Framework for Slide 15 Charts
+const productionVolumeDataset = [
+    { year: '2023', displayVal: '< 1', numeric: 0.8 },
+    { year: '2024', displayVal: '< 1', numeric: 0.9 },
+    { year: '2025', displayVal: '1.0', numeric: 1.0 },
+    { year: '30(FID)', displayVal: '> 4', numeric: 4.2 },
+    { year: '30(Pipe)', displayVal: '37', numeric: 37.0 }
+];
+
+const marketValueDataset = [
+    { year: '2025', displayVal: '$11.9B', numeric: 11.9 },
+    { year: '2026', displayVal: '$18.2B', numeric: 18.2 },
+    { year: '2028P', displayVal: '$30.9B', numeric: 30.9 },
+    { year: '2030P', displayVal: '$52.3B', numeric: 52.3 },
+    { year: '2033P', displayVal: '$115.4B', numeric: 115.4 }
+];
+
+const chartFootnotesMatrix = {
+    vol: "Figures track low-emissions production streams (electrolysis + CCUS); green electrolysis holds clear majority weight. 2030 mapped as realized range (FID committed vs full speculative pipeline).",
+    val: "2025-2026 and 2033 represent officially published data entries; intermediate steps map out via compounding target metric rate calculations."
+};
+
+let activeSlideIndex = 0;
+let computedTotalSlides = 0;
+let currentActiveChartTab = 'vol';
+let currentLcohTab = 'tech';
+
+// Initialize layout parameters cleanly inside the window runtime context
+document.addEventListener("DOMContentLoaded", function() {
+    const slidesList = document.querySelectorAll('.slide');
+    computedTotalSlides = slidesList.length;
+    
+    // Programmatically bind rail navigation controls to eliminate sandbox transition failures
+    document.getElementById('prevSlideBtn').addEventListener('click', function() {
+        moveSlideOffset(-1);
+    });
+    
+    document.getElementById('nextSlideBtn').addEventListener('click', function() {
+        moveSlideOffset(1);
+    });
+    
+    // Dynamically build dot array based on exact DOM node footprint
+    const dotsRack = document.getElementById('carouselDotsRack');
+    dotsRack.innerHTML = ''; 
+    
+    for(let i = 0; i < computedTotalSlides; i++) {
+        const dotElement = document.createElement('div');
+        dotElement.className = 'indicator-dot' + (i === 0 ? ' active' : '');
+        dotElement.addEventListener('click', function() {
+            jumpToSpecificSlide(i);
+        });
+        dotsRack.appendChild(dotElement);
+    }
+    
+    // Programmatically attach chart button events
+    document.getElementById('btn-vol').addEventListener('click', function() { toggleAssetChart('vol'); });
+    document.getElementById('btn-val').addEventListener('click', function() { toggleAssetChart('val'); });
+    document.getElementById('btn-lcoh-tech').addEventListener('click', function() { toggleLcohChart('tech'); });
+    document.getElementById('btn-lcoh-region').addEventListener('click', function() { toggleLcohChart('region'); });
+
+    // Initialize display engines
+    renderChartEngineFrame();
+    renderLcohChartFrame();
+});
+
+function jumpToSpecificSlide(targetSlideIdx) {
+    const slidesList = document.querySelectorAll('.slide');
+    const dotElementsList = document.querySelectorAll('.indicator-dot');
+    
+    if(targetSlideIdx < 0 || targetSlideIdx >= slidesList.length) return;
+    
+    slidesList[activeSlideIndex].classList.remove('active');
+    if(dotElementsList[activeSlideIndex]) {
+        dotElementsList[activeSlideIndex].classList.remove('active');
+    }
+    
+    activeSlideIndex = targetSlideIdx;
+    
+    slidesList[activeSlideIndex].classList.add('active');
+    if(dotElementsList[activeSlideIndex]) {
+        dotElementsList[activeSlideIndex].classList.add('active');
+    }
+    
+    document.getElementById('prevSlideBtn').disabled = (activeSlideIndex === 0);
+    document.getElementById('nextSlideBtn').disabled = (activeSlideIndex === computedTotalSlides - 1);
+}
+
+function moveSlideOffset(movementDirection) {
+    jumpToSpecificSlide(activeSlideIndex + movementDirection);
+}
+
+function toggleLcohChart(tabType) {
+    currentLcohTab = tabType;
+    document.getElementById('btn-lcoh-tech').classList.remove('active');
+    document.getElementById('btn-lcoh-region').classList.remove('active');
+    
+    if(tabType === 'tech') {
+        document.getElementById('btn-lcoh-tech').classList.add('active');
+    } else {
+        document.getElementById('btn-lcoh-region').classList.add('active');
+    }
+    renderLcohChartFrame();
+}
+
+function renderLcohChartFrame() {
+    const container = document.getElementById('lcohChartBox');
+    if(!container) return;
+    container.innerHTML = '';
+    
+    const currentDataset = (currentLcohTab === 'tech') ? lcohTechDataset : lcohRegionDataset;
+    const peakVal = Math.max(...currentDataset.map(d => d.numeric));
+    
+    currentDataset.forEach(item => {
+        // Multiplied by 78 to enforce vertical headroom for horizontal value label placements
+        const barHeight = (item.numeric / peakVal) * 78;
+        
+        const wrapper = document.createElement('div');
+        wrapper.className = 'bar-wrapper';
+        
+        const valSpan = document.createElement('span');
+        valSpan.className = 'bar-val-string';
+        valSpan.innerText = item.displayVal;
+        
+        const pill = document.createElement('div');
+        pill.className = 'bar-pill';
+        pill.style.height = `${barHeight}%`;
+        
+        if(item.highlight) {
+            pill.style.background = 'linear-gradient(to top, var(--accent-coral), var(--color-accent-gold))';
+        } else {
+            pill.style.background = 'linear-gradient(to top, var(--color-bg-well), var(--accent-purple))';
+        }
+        
+        const lbl = document.createElement('div');
+        lbl.className = 'bar-lbl-string';
+        lbl.style.fontSize = '9.5px';
+        lbl.innerText = item.name;
+        
+        // Appended horizontally above the bar stack layout
+        wrapper.appendChild(valSpan);
+        wrapper.appendChild(pill);
+        wrapper.appendChild(lbl);
+        container.appendChild(wrapper);
+    });
+    
+    document.getElementById('lcohFootnoteTarget').innerText = (currentLcohTab === 'tech') 
+        ? "Mapped cleanly across 2026 production matrix variants."
+        : "Explains the wide optimization window variations across structural geographic nodes.";
+}
+
+function toggleAssetChart(chartTargetType) {
+    currentActiveChartTab = chartTargetType;
+    document.getElementById('btn-vol').classList.remove('active');
+    document.getElementById('btn-val').classList.remove('active');
+    
+    if(chartTargetType === 'vol') {
+        document.getElementById('btn-vol').classList.add('active');
+    } else {
+        document.getElementById('btn-val').classList.add('active');
+    }
+    
+    renderChartEngineFrame();
+}
+
+function renderChartEngineFrame() {
+    const canvas = document.getElementById('dynamicChartBox');
+    if(!canvas) return;
+    canvas.innerHTML = '';
+    
+    const activeDataset = (currentActiveChartTab === 'vol') ? productionVolumeDataset : marketValueDataset;
+    const maximalRangeValue = Math.max(...activeDataset.map(item => item.numeric));
+    
+    activeDataset.forEach(row => {
+        // Multiplied by 78 to prevent horizontal value strings clipping at upper boundary layers
+        const structuralHeightPercent = Math.max(14, (row.numeric / maximalRangeValue) * 78);
+        
+        const columnWrapper = document.createElement('div');
+        columnWrapper.className = 'bar-wrapper';
+        
+        const labelStringSpan = document.createElement('span');
+        labelStringSpan.className = 'bar-val-string';
+        labelStringSpan.innerText = row.displayVal;
+        
+        const barPill = document.createElement('div');
+        barPill.className = 'bar-pill';
+        barPill.style.height = `${structuralHeightPercent}%`;
+        
+        if(row.year.includes('Pipe') || row.year.includes('2033')) {
+            barPill.style.background = 'linear-gradient(to top, var(--accent-purple), var(--color-accent-gold))';
+        }
+        
+        const axisLabel = document.createElement('div');
+        axisLabel.className = 'bar-lbl-string';
+        axisLabel.innerText = row.year;
+        
+        // Arranged sequentially so labels clear above the chemical chart elements
+        columnWrapper.appendChild(labelStringSpan);
+        columnWrapper.appendChild(barPill);
+        columnWrapper.appendChild(axisLabel);
+        canvas.appendChild(columnWrapper);
+    });
+    
+    document.getElementById('chartFootnoteTarget').innerText = chartFootnotesMatrix[currentActiveChartTab];
+}
+</script>
+
+
+<style>
+/* ---- MOBILE RESPONSIVE (added) ---- */
+@media (max-width: 640px) {
+  body { padding: 0.5rem 0.4rem 1.1rem !important; justify-content: flex-start !important; align-items: stretch !important; }
+  .carousel-viewport { max-width: 100% !important; overflow: visible !important; }
+  .slides-container { height: auto !important; min-height: 0 !important; }
+  .slide { position: relative !important; height: auto !important; display: none !important; padding: 1.4rem 1.05rem !important; }
+  .slide.active { display: flex !important; }
+  .slide-title { font-size: 21px !important; line-height: 1.28 !important; }
+  img, svg, canvas, table { max-width: 100% !important; height: auto !important; }
+  .carousel-controls { padding: 0.7rem 0.5rem !important; }
+}
+@media (max-width: 400px) {
+  .slide { padding: 1.2rem 0.85rem !important; }
+  .slide-title { font-size: 19px !important; }
+}
+</style>
+
+<script>
+/* ---- SWIPE NAVIGATION (added) ---- */
+(function(){
+  var stage = document.querySelector('.carousel-viewport');
+  if (!stage || typeof moveSlideOffset !== 'function') return;
+  var x0=null, y0=null; var TH=48;
+  stage.addEventListener('touchstart', function(e){
+    var t=e.changedTouches[0]; x0=t.clientX; y0=t.clientY;
+  }, {passive:true});
+  stage.addEventListener('touchend', function(e){
+    if (x0===null) return;
+    var t=e.changedTouches[0]; var dx=t.clientX-x0, dy=t.clientY-y0;
+    if (Math.abs(dx)>TH && Math.abs(dx)>Math.abs(dy)*1.4) { moveSlideOffset(dx<0?1:-1); }
+    x0=null; y0=null;
+  }, {passive:true});
+})();
+</script>
+
+</body>
+</html>
